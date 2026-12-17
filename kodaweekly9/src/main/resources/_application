@@ -1,0 +1,9 @@
+spring.application.name=kodaweekly9
+
+server.port=2026
+spring.web.error.include-stacktrace=never
+spring.web.error.include-message=never
+server.shutdown=graceful
+spring.lifecycle.timeout-per-shutdown-phase=30s
+management.endpoints.web.exposure.include=health,info,metrics,loggers,prometheus
+management.endpoints.jackson.isolated-json-mapper=false

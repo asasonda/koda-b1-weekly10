@@ -1,0 +1,85 @@
+@base = http://localhost:2026
+
+GET {{base}}/api/v1/category
+Accept: application/json
+
+### get id
+GET {{base}}/api/v1/category/1
+Accept: application/json
+
+### id not found
+GET {{base}}/api/v1/category/999
+Accept: application/json
+
+
+### create
+POST {{base}}/api/v1/category
+Content-Type: application/json
+
+{
+    "categoryName": "Database"
+}
+
+
+
+### coba duplikat
+POST {{base}}/api/v1/category
+Content-Type: application/json
+
+{
+    "categoryName": "Database"
+}
+
+
+
+### test invalid kategori
+POST {{base}}/api/v1/category
+Content-Type: application/json
+
+{
+    "categoryName": ""
+}
+
+
+### update category
+PUT {{base}}/api/v1/category/2
+Content-Type: application/json
+
+{
+    "categoryName": "Infrastructure"
+}
+
+
+### update not found
+PUT {{base}}/api/v1/category/999
+Content-Type: application/json
+
+{
+    "categoryName": "Testing"
+}
+
+
+### update duplikat
+PUT {{base}}/api/v1/category/1
+Content-Type: application/json
+
+{
+    "categoryName": "Infrastructure"
+}
+
+
+### update invalid request
+PUT {{base}}/api/v1/category/1
+Content-Type: application/json
+
+{
+    "categoryName": ""
+}
+
+
+### delete
+DELETE {{base}}/api/v1/category/1
+
+
+### delete not found
+DELETE {{base}}/api/v1/category/999

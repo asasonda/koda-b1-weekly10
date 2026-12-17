@@ -1,0 +1,45 @@
+@base = http://localhost:2026
+
+### get all
+GET {{base}}/api/v1/ticket
+Accept: application/json
+
+### get by id
+GET {{base}}/api/v1/ticket/1
+Accept: application/json
+
+### pagination
+GET {{base}}/api/v1/ticket/pagination?size=5
+Accept: application/json
+
+### create
+POST {{base}}/api/v1/ticket
+Content-Type: application/json
+
+{
+    "reportNumber": "TKT-2026-0003",
+    "title": "test",
+    "description": "Tak tau",
+    "reporter": "tesssss",
+    "category": "network",
+    "priority": "High"
+}
+
+### update
+PUT {{base}}/api/v1/ticket/2
+Accept: application/json
+Content-Type: application/json
+
+{
+    "reportNumber": "TCK-2026-002",
+    "title": "test",
+    "description": "Tak tau",
+    "reporter": "tesssss",
+    "category": "network",
+    "priority": "High",
+    "status": "OPEN"
+}
+
+### delete
+DELETE {{base}}/api/v1/ticket/2
+Accept: application/json

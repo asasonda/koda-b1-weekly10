@@ -1,0 +1,67 @@
+package com.koda.kodaweekly9.config;
+
+import org.springframework.aop.support.AopUtils;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+
+import com.koda.kodaweekly9.category.service.CategoryService;
+import com.koda.kodaweekly9.ticket.config.TicketProperties;
+import com.koda.kodaweekly9.ticket.service.TicketService;
+
+import lombok.extern.slf4j.Slf4j;
+
+@Configuration(proxyBeanMethods = false)
+@Profile("dev")
+@Slf4j
+public class DevelopmentConfiguration {
+    // private static final Logger log = LoggerFactory.getLogger(DevelopmentConfiguration.class);
+
+    @Bean
+    public ApplicationRunner developmentStartupLogger(TicketProperties properties){
+        return args -> {
+            log.info("Development environment is active");
+            log.info("Ticket configuration: maxPageSize={}", properties.maxPageSize());
+        };
+    }
+
+    @Bean
+    @ConditionalOnProperty(prefix = "kodaweekly.demo", name = "proxy-enabled", havingValue = "true")
+    public ApplicationRunner proxyDemonstracion(TicketService ticketService) {
+        return args -> {
+            log.info("[DEMO] Is AOP Proxy: {}", AopUtils.isAopProxy(ticketService));
+            log.info("[DEMO] Is CGLIB Proxy: {}", AopUtils.isCglibProxy(ticketService));
+
+            // CASE 1
+            log.info("[DEMO] Case 1: Direct proxy invocation");
+            var directResult = ticketService.findById(1L);
+            log.info("[DEMO] Case 1: Ticket found: {}", directResult.isPresent());
+
+            // Case 2
+            log.info("[DEMO] Case 2: Self-Invocation");
+            var selfResult = ticketService.findByIdViaSelfInvocation(1L);
+            log.info("[DEMO] Case 2: Ticket found: {}", selfResult.isPresent());
+        };
+    }
+
+    @Bean
+    @ConditionalOnProperty(prefix = "kodaweekly.demo", name = "proxy-enabled", havingValue = "true")
+    public ApplicationRunner proxyDemonstracionCategory(CategoryService categoryService) {
+        return args -> {
+            log.info("[DEMO] Is AOP Proxy: {}", AopUtils.isAopProxy(categoryService));
+            log.info("[DEMO] Is CGLIB Proxy: {}", AopUtils.isCglibProxy(categoryService));
+
+            // CASE 1
+            log.info("[DEMO] Case 1: Direct proxy invocation");
+            var directResult = categoryService.findById(1L);
+            log.info("[DEMO] Case 1: Category found: {}", directResult.isPresent());
+
+            // Case 2
+            log.info("[DEMO] Case 2: Self-Invocation");
+            var selfResult = categoryService.findByIdViaSelfInvocation(1L);
+            log.info("[DEMO] Case 2: Category found: {}", selfResult.isPresent());
+        };
+    }
+}

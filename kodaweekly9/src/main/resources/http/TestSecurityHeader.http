@@ -1,0 +1,13 @@
+@base = http://localhost:2026
+
+### get by id Ticket
+GET {{base}}/api/v1/ticket/1
+Origin: http://localhost:5173
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: content-type
+
+### get id
+GET {{base}}/api/v1/category/1
+Origin: http://localhost:5173
+Access-Control-Request-Method: GET
+Access-Control-Request-Headers: content-type

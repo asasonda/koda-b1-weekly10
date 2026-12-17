@@ -1,0 +1,111 @@
+spring:
+  application:
+    name: kodaweekly9
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      pool-name: kodaweekly9Pool
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:10}
+      minimum-idle: ${DB_POOL_MIN_IDLE:2}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT:3000}
+      idle-timeout: 600000
+      max-lifetime: 1800000
+    
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    
+    open-in-view: false
+    show-sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+    clean-disabled: true
+
+  sql:
+    init:
+      mode: never
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: "${kodaweekly9.storage.max-file-size-bytes}B"
+      max-request-size: "${STORAGE_MAX_REQUEST_SIZE:6MB}"
+      file-size-threshold: 0B
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+  web:
+    error:
+      include-stacktrace: never
+      include-message: never
+    
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  
+server:
+  port: 2026
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+      probes:
+        enabled: true
+  
+  metrics:
+    enable:
+      all: true
+
+logging:
+  level:
+    root: INFO
+    '[com.koda.kodaweekly9]': INFO
+  
+  pattern:
+    level: "%5p [CorrelationId=%X{CorrelationId:-none}]"
+
+
+kodaweekly9:
+  ticket:
+    max-page-size: 100
+  
+  structured:
+    format:
+      console: logstash
+  
+  export:
+    enabled: false
+  
+  cors:
+    allowed-origins: []
+  
+  storage:
+    root-directory: ${STORAGE_ROOT:./storage/ticket}
+    max-file-size-bytes: ${STORAGE_MAX_FILE_SIZE_BYTES:5242880}
+
+springdoc:
+  api-docs:
+    enabled: false
+  
+  swagger-ui:
+    csrf:
+      enabled: false

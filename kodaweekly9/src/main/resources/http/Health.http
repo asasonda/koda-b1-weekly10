@@ -1,0 +1,39 @@
+@baseUrl = http://localhost:2026
+
+### Health
+GET {{baseUrl}}/actuator/health
+
+### Health storage
+GET {{baseUrl}}/actuator/health/fileStorage
+
+### Metrics
+GET {{baseUrl}}/actuator/metrics/http.server.requests?status=404
+
+### list semua uri
+GET {{baseUrl}}/actuator/metrics/http.server.requests
+
+### metric Melihat request Ticket
+GET {{baseUrl}}/actuator/metrics/http.server.requests?tag=uri:/api/v1/ticket
+
+### metric Melihat request Ticket dengan status 404
+GET {{baseUrl}}/actuator/metrics/http.server.requests?tag=uri:/api/v1/ticket&tag=status:404
+
+### metric melihat request category
+GET {{baseUrl}}/actuator/metrics/http.server.requests?tag=uri:/api/v1/category
+
+### metric melihat request category dengan response 200
+GET {{baseUrl}}/actuator/metrics/http.server.requests?tag=uri:/api/v1/category&tag=status:200
+
+
+### Logger
+GET {{baseUrl}}/actuator/loggers
+
+### logger pada ticket
+GET {{baseUrl}}/actuator/loggers/com.koda.kodaweekly9
+
+
+### Info
+GET {{baseUrl}}/actuator/info
+
+### Prometheus
+GET {{baseUrl}}/actuator/prometheus

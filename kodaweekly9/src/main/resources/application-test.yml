@@ -1,0 +1,19 @@
+server:
+  port: 0
+
+logging:
+  level:
+    root: WARN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+kodaweekly9:
+  ticket:
+    max-page-size: 20
+    
+  cors:
+    allowed-origins: []

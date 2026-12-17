@@ -1,0 +1,15 @@
+package com.koda.kodaweekly9.storage.services;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.UUID;
+
+import org.springframework.core.io.Resource;
+
+public interface  FileStorageService {
+    void initialize() throws IOException;
+
+    void store(UUID fileId, Path validateFile) throws IOException;
+    Resource load(UUID fileId) throws IOException;
+    void delete(UUID fileId) throws IOException;
+}

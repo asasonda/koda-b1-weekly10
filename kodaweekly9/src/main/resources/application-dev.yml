@@ -1,0 +1,55 @@
+spring:
+  jpa:
+    properties:
+      hibernate:
+        '[format_sql]': true
+  
+  flyway:
+    locations:
+    - classpath:db/migration
+    - classpath:db/dev-migration
+
+logging:
+  level:
+    root: info
+    '[com.koda.kodaweekly9]': DEBUG
+    '[org.hibernate.SQL]': DEBUG
+    '[org.hibernate.orm.jdbc.bind]': TRACE
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info, loggers
+  
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+  
+  metrics:
+    enable:
+      all: true
+
+
+kodaweekly9:
+  ticket:
+    max-page-size: 100
+  
+  export:
+    enabled: true
+  
+  cors:
+    allowed-origins:
+      - http://localhost:5173
+      - http://localhost:5174
+
+springdoc:
+  api-docs:
+    enabled: true
+
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    doc-expansion: none
