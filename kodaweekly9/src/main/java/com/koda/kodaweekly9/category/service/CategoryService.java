@@ -1,17 +1,23 @@
 package com.koda.kodaweekly9.category.service;
 
+import java.security.SecureRandom;
 import java.util.List;
-import java.util.Optional;
-
-// import javax.naming.NameNotFoundException;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.koda.kodaweekly9.category.dto.CategoryRequest;
+import com.koda.kodaweekly9.category.dto.CategoryResponse;
+import com.koda.kodaweekly9.category.dto.UpdateCategoryRequest;
+import com.koda.kodaweekly9.category.exception.CategoryIdNotFoundException;
 import com.koda.kodaweekly9.category.models.Category;
 import com.koda.kodaweekly9.category.repository.CategoryRepository;
 import com.koda.kodaweekly9.common.aspect.TrackExecutionTime;
+import com.koda.kodaweekly9.supportteam.exception.SupportInactiveException;
+import com.koda.kodaweekly9.supportteam.exception.SupportTeamNotFoundIdException;
+import com.koda.kodaweekly9.supportteam.models.SupportTeam;
+import com.koda.kodaweekly9.supportteam.repository.SupportTeamRepository;
 import com.koda.kodaweekly9.ticket.exception.InvalidRequestException;
-import com.koda.kodaweekly9.ticket.exception.NotFoundException;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,83 +25,107 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class CategoryService {
     private final CategoryRepository repository;
+    private final SupportTeamRepository supportTeamRepository;
 
-    public Optional<Category> findByIdViaSelfInvocation(long id){
-        return this.findById(id);
+    // public void findByIdViaSelfInvocation(long id){
+    //     this.findById(id);
+    // }
+    
+    @TrackExecutionTime
+    @Transactional(readOnly = true)
+    public List<CategoryResponse> getAll() {
+        return repository.findAllByOrderByIdAsc()
+                .stream()
+                .map(CategoryResponse::from)
+                .toList();
     }
     
     @TrackExecutionTime
     @Transactional(readOnly = true)
-    public List<Category> getAll() {
-        return repository.findAll();
-    }
-    
-    @TrackExecutionTime
-    @Transactional(readOnly = true)
-    public Optional<Category> findById(long id) {
+    public CategoryResponse findById(long id) {
         if (id <= 0) {
-            throw new InvalidRequestException("Category ID harus lebih dari 0");
+            throw new InvalidRequestException("Category ID harus positive");
         }
-        return repository.findById(id).or(() -> {
-            throw new NotFoundException(id);
-        });
+        Category category = repository.findById(id).orElseThrow(() -> new CategoryIdNotFoundException(id));
+        return CategoryResponse.from(category);
     }
 
-    // @TrackExecutionTime
-    // public Category create(CategoryRequest request) {
-    //     if (request == null) {
-    //         throw new InvalidRequestException("Category request is required");
-    //     }
+    @TrackExecutionTime
+    @Transactional
+    public CategoryResponse create(CategoryRequest request) {
+        if (request == null) {
+            throw new InvalidRequestException("Category request is required");
+        }
 
-    //     boolean duplicate = repository.findAll()
-    //             .stream()
-    //             .anyMatch(category -> category.categoryName().equalsIgnoreCase(request.categoryName()));
+        SupportTeam supportTeam = findActiveSupportTeam(request.supportTeamId());
 
-    //     if (duplicate) {
-    //         throw new DuplicateException("Category name already exists");
-    //     }
-    //     return repository.create(request.categoryName());
-    // }
+        String code;
+        do{
+            code = generateCode();
+        }while(repository.existsByCode(code));
 
-    // @TrackExecutionTime
-    // public Optional<Category> update(long id, CategoryRequest request) {
-    //     if (id <= 0) {
-    //         throw new InvalidRequestException("Category ID harus lebih dari 0");
-    //     }
+        Category category = new Category(
+            supportTeam, 
+            code,
+            request.name(), 
+            request.description()
+        );
 
-    //     if (request == null) {
-    //         throw new InvalidRequestException("Category request is required");
-    //     }
+        Category save = repository.save(category);
+        return CategoryResponse.from(save);
+    }
 
-    //     Optional<Category> existing = repository.findById(id);
+    @TrackExecutionTime
+    @Transactional
+    public void delete(long id){
+        if(id <= 0){
+            throw new InvalidRequestException("Id harus positive");
+        }
+        Category category = repository.findById(id)
+                .orElseThrow(() -> new CategoryIdNotFoundException(id));
+        
+        repository.delete(category);
+    }
 
-    //     if (existing.isEmpty()) {
-    //         return Optional.empty();
-    //     }
+    @TrackExecutionTime
+    @Transactional
+    public CategoryResponse update(long id, UpdateCategoryRequest request){
+        if(id <= 0){
+            throw new InvalidRequestException("Id harus positive");
+        }
+        SupportTeam supportTeam = findActiveSupportTeam(request.supportTeamId());
 
-    //     boolean duplicate = repository.getAll()
-    //             .stream()
-    //             .anyMatch(category ->
-    //                     category.id() != id &&
-    //                     category.categoryName().equalsIgnoreCase(request.categoryName()));
+        Category category = repository.findById(id)
+            .orElseThrow(() -> new CategoryIdNotFoundException(id));
 
-    //     if (duplicate) {
-    //         throw new DuplicateException("Category name already exists");
-    //     }
+        category.updated(
+            supportTeam, 
+            request.name(), 
+            request.description(), 
+            request.isActive()
+        );
+        return CategoryResponse.from(category);
+    }
 
-    //     Category replacement = new Category(
-    //             id,
-    //             request.categoryName()
-    //     );
+    private String generateCode(){
+        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        SecureRandom random = new SecureRandom();
 
-    //     return repository.update(replacement);
-    // }
+        StringBuilder code = new StringBuilder("CT-");
+        for(int i = 0; i < 5; i++){
+            int index = random.nextInt(characters.length());
+            code.append(characters.charAt(index));
+        }
+        return code.toString();
+    }
 
-    // @TrackExecutionTime
-    // public boolean deleteById(long id) {
-    //     if (id <= 0) {
-    //         throw new InvalidRequestException("Category ID must be greater than 0");
-    //     }
-    //     return repository.deleteById(id);
-    // }
+    private SupportTeam findActiveSupportTeam(long supportTeamId){
+        SupportTeam supportTeam = supportTeamRepository.findById(supportTeamId)
+                .orElseThrow(() -> new SupportTeamNotFoundIdException(supportTeamId));
+        
+        if(!Boolean.TRUE.equals(supportTeam.getIsActive())){
+            throw new SupportInactiveException("Tidak dapat menambahkan support team non active");
+        }
+        return supportTeam;
+    }
 }

@@ -1,0 +1,14 @@
+{
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot-Kodaweekly9Application<com.koda-kodaweekly9>",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "mainClass": "com.koda.kodaweekly9.Kodaweekly9Application",
+      "projectName": "com.koda-kodaweekly9",
+      "args": "",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

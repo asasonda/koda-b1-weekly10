@@ -79,6 +79,8 @@ logging:
   level:
     root: INFO
     '[com.koda.kodaweekly9]': INFO
+    '[org.hibernate.SQL]' : DEBUG
+    '[org.hibernate.orm.jdbc.bind]': 'OFF'
   
   pattern:
     level: "%5p [CorrelationId=%X{CorrelationId:-none}]"
@@ -87,6 +89,12 @@ logging:
 kodaweekly9:
   ticket:
     max-page-size: 100
+
+  jwt:
+    issuer: "https://auth.kodaweekly9.test"
+    audience: "kodaweekly9-api"
+    ttl-minutes: ${JWT_TTL_MINUTES:15}
+    secret-base64: ${JWT_SECRET_BASE64}
   
   structured:
     format:

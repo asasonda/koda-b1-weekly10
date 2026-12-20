@@ -1,0 +1,63 @@
+@base = http://localhost:2026
+
+@token = eyJraWQiOiJGeGNNbmZxa3FoUjNmbmtqXzFfdmZieUFOaGc4enZyLWlHT2xCSm1XQ0U4IiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjMiLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc3Nzk4NTUsImlhdCI6MTc5Nzc3ODk1NSwicm9sZXMiOlsiQURNSU4iXX0.XAlMsFKPF_iuVF0GFVabNplVb7Xda1sPBfYaSEn1yg4
+
+### GET all - Filter & Pagination
+GET {{base}}/api/v1/support-team-member?supportTeamId=2&page=0&size=10&sortBy=joinedAt&direction=DESC
+Authorization: Bearer {{token}}
+
+### get filter member role
+GET {{base}}/api/v1/support-team-member?supportTeamId=2&memberRole=MEMBER&isActive=true
+Authorization: Bearer {{token}}
+
+### get filter user
+GET {{base}}/api/v1/support-team-member?supportTeamId=2&userId=1
+Authorization: Bearer {{token}}
+
+### Get by id
+GET {{base}}/api/v1/support-team-member/3
+Authorization: Bearer {{token}}
+
+### create
+POST {{base}}/api/v1/support-team-member
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "supportTeamId": 2,
+    "userId": 5,
+    "memberRole": "Member"
+}
+
+### update
+PUT {{base}}/api/v1/support-team-member/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "supportTeamId": 2,
+    "userId": 1,
+    "memberRole": "MEMBER"
+}
+
+### update member role
+PATCH {{base}}/api/v1/support-team-member/1/role
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "memberRole": "MEMBER"
+}
+
+### set active/deactive
+PATCH {{base}}/api/v1/support-team-member/1/active
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "active": true
+}
+
+### delete
+DELETE {{base}}/api/v1/support-team-member/2
+Authorization: Bearer {{token}}

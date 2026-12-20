@@ -1,0 +1,41 @@
+@base = http://localhost:2026
+
+@token = eyJraWQiOiJGeGNNbmZxa3FoUjNmbmtqXzFfdmZieUFOaGc4enZyLWlHT2xCSm1XQ0U4IiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjMiLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc3NjM0MDIsImlhdCI6MTc5Nzc2MjUwMiwicm9sZXMiOlsiQURNSU4iXX0.ftAeVPM0nQ9pMqv1FYUYHROkS5qSqiJBlwnvgOuSP18
+
+GET {{base}}/api/v1/category
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### get id
+GET {{base}}/api/v1/category/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+### create
+POST {{base}}/api/v1/category
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "supportTeamId": 3,
+    "name": "Bug",
+    "description": "tess"
+}
+
+### update category
+PUT {{base}}/api/v1/category/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "supportTeamId": 1,
+    "name": "Bug",
+    "description": "tess",
+    "isActive": true
+}
+
+
+### delete
+DELETE {{base}}/api/v1/category/1
+Authorization: Bearer {{token}}

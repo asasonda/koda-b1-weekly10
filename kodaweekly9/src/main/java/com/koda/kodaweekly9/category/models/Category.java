@@ -25,7 +25,7 @@ public class Category{
     private long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "support_team_id", nullable = false)
+    @JoinColumn(name = "support_team_id", nullable = true)
     private SupportTeam supportTeam;
 
     @Column(name = "code", nullable = false, length = 120, unique = true)
@@ -45,4 +45,27 @@ public class Category{
 
     @Column(name = "updated_at", nullable = true)
     private OffsetDateTime updatedAt;
+
+    protected Category(){}
+
+    public Category(SupportTeam supportTeam, String code, String name, String description) {
+        this.supportTeam = supportTeam;
+        this.code = code;
+        this.name = name;
+        this.description = description;
+        this.isActive = true;
+        this.createdAt = OffsetDateTime.now().plusHours(7);
+    }
+
+    public void updated(SupportTeam supportTeam, String name, String description, Boolean isActive){
+        this.supportTeam = supportTeam;
+        this.name = name;
+        this.description = description;
+        this.isActive = isActive;
+        this.updatedAt = OffsetDateTime.now().plusHours(7);
+    }
+
+    public void assignSupportTeam(SupportTeam supportTeam){
+        this.supportTeam = supportTeam;
+    }
 }

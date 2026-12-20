@@ -2,9 +2,9 @@ package com.koda.kodaweekly9.ticket.models;
 
 import java.time.OffsetDateTime;
 
+import com.koda.kodaweekly9.auth.models.AppUser;
 import com.koda.kodaweekly9.category.models.Category;
 import com.koda.kodaweekly9.supportteam.models.SupportTeam;
-import com.koda.kodaweekly9.user.models.User;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -17,11 +17,15 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Getter
 @Entity
 @Table(name = "tickets")
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Ticket{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,19 +37,19 @@ public class Ticket{
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "requester_id", nullable = false)
-    private User requesterId;
+    private AppUser requester;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id", nullable = false)
-    private Category categoryId;
+    private Category category;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "support_team_id", nullable = false)
-    private SupportTeam supportTeamId;
+    private SupportTeam supportTeam;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "assignee_id", nullable = true)
-    private User assigneeId;
+    private AppUser assignee;
 
     @Column(name = "title", nullable = false, length = 100)
     private String title;
@@ -74,6 +78,7 @@ public class Ticket{
     @Column(name = "cancellation_reason", columnDefinition = "TEXT")
     private String cancellationReason;
 
+    @Version
     @Column(name = "version", nullable = false)
     private long version;
 
@@ -97,4 +102,20 @@ public class Ticket{
 
     @Column(name = "updated_at")
     private OffsetDateTime updatedAt;
+
+    public Ticket(String ticketNumber, AppUser requester, Category category, SupportTeam supportTeam, String title, String description, TicketType ticketType, TicketPriority priority
+    ) {
+        this.ticketNumber = ticketNumber;
+        this.requester = requester;
+        this.category = category;
+        this.supportTeam = supportTeam;
+        this.title = title;
+        this.description = description;
+        this.ticketType = ticketType;
+        this.priority = priority;
+        this.status = TicketStatus.OPEN;
+        this.assignee = null;
+        this.version = 0;
+        this.createdAt = OffsetDateTime.now();
+    }
 }

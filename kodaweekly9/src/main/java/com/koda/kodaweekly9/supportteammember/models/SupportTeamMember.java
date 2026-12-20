@@ -2,8 +2,8 @@ package com.koda.kodaweekly9.supportteammember.models;
 
 import java.time.OffsetDateTime;
 
+import com.koda.kodaweekly9.auth.models.AppUser;
 import com.koda.kodaweekly9.supportteam.models.SupportTeam;
-import com.koda.kodaweekly9.user.models.User;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,9 +14,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 @Entity
+@Getter
 @Table(name = "support_team_members")
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class SupportTeamMember {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,11 +30,11 @@ public class SupportTeamMember {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "support_team_id", nullable = false)
-    private SupportTeam supportTeamId;
+    private SupportTeam supportTeam;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
-    private User userId;
+    private AppUser user;
 
     @Column(name = "member_role", nullable = false, length = 120)
     private String memberRole;
@@ -42,4 +47,23 @@ public class SupportTeamMember {
 
     @Column(name = "updated_at")
     private OffsetDateTime updatedAt;
+
+
+    public SupportTeamMember(SupportTeam supportTeam, AppUser user, String memberRole){
+        this.supportTeam = supportTeam;
+        this.user = user;
+        this.memberRole = memberRole;
+        this.joinedAt = OffsetDateTime.now().plusHours(7);
+    }
+
+    public void updated(SupportTeam supportTeam, AppUser user, String memberRole){
+        this.supportTeam = supportTeam;
+        this.user = user;
+        this.memberRole = memberRole;
+        this.updatedAt = OffsetDateTime.now().plusHours(7);
+    }
+
+    public void changeActiveMember(boolean active){
+        this.isActive = active;
+    }
 }

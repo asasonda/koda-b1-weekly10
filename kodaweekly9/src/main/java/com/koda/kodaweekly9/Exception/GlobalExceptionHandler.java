@@ -15,10 +15,16 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
+import com.koda.kodaweekly9.auth.exception.RoleNotFoundException;
+import com.koda.kodaweekly9.category.exception.CategoryIdNotFoundException;
 import com.koda.kodaweekly9.storage.exception.AttachmentException;
+import com.koda.kodaweekly9.supportteam.exception.SupportInactiveException;
+import com.koda.kodaweekly9.supportteam.exception.SupportTeamNotFoundCodeException;
+import com.koda.kodaweekly9.supportteam.exception.SupportTeamNotFoundIdException;
+import com.koda.kodaweekly9.supportteammember.exception.StmNotFoundException;
 import com.koda.kodaweekly9.ticket.exception.DuplicateException;
 import com.koda.kodaweekly9.ticket.exception.InvalidRequestException;
-import com.koda.kodaweekly9.ticket.exception.NotFoundException;
+import com.koda.kodaweekly9.ticket.exception.NotFoundTicketException;
 import com.koda.kodaweekly9.ticket.exception.TicketRuleViolationException;
 
 import lombok.extern.slf4j.Slf4j;
@@ -32,8 +38,8 @@ public class GlobalExceptionHandler {
         return problem(e.getStatus(), e.getMessage());
     }
 
-    @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<ProblemDetail> handleNotFound(NotFoundException e) {
+    @ExceptionHandler(NotFoundTicketException.class)
+    public ResponseEntity<ProblemDetail> handleNotFound(NotFoundTicketException e) {
         return problem(HttpStatus.NOT_FOUND, e.getMessage());
     }
 
@@ -92,6 +98,37 @@ public class GlobalExceptionHandler {
                 "Invalid JSON request. Cek property names dan tipe data."
         );
     }
+
+    @ExceptionHandler(SupportTeamNotFoundCodeException.class)
+    public ResponseEntity<ProblemDetail> handleSupportTeamNotFound(SupportTeamNotFoundCodeException e){
+        return problem(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+    @ExceptionHandler(SupportTeamNotFoundIdException.class)
+    public ResponseEntity<ProblemDetail> handleSupportTeamIdNotFound(SupportTeamNotFoundIdException e){
+        return problem(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
+    @ExceptionHandler(SupportInactiveException.class)
+    public  ResponseEntity<ProblemDetail> handleInactive(SupportInactiveException e){
+        return problem(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+
+    @ExceptionHandler(CategoryIdNotFoundException.class)
+    public ResponseEntity<ProblemDetail> handleCategoryNotFound(CategoryIdNotFoundException e){
+        return problem(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
+    @ExceptionHandler(RoleNotFoundException.class)
+    public ResponseEntity<ProblemDetail> handleRoleNotFound(RoleNotFoundException e){
+        return problem(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
+    @ExceptionHandler(StmNotFoundException.class)
+    public ResponseEntity<ProblemDetail> handleStmNotFound(StmNotFoundException e){
+        return problem(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
 
     private ResponseEntity<ProblemDetail> problem(
             HttpStatus status,

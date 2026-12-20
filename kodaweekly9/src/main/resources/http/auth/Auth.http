@@ -1,0 +1,37 @@
+@base = http://localhost:2026
+
+### register
+POST {{base}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+    "userName": "tes",
+    "fullName": "Testos",
+    "email": "tes@gmail.com",
+    "phone": "081355668811",
+    "password": "tes@@12345"
+}
+
+### login
+# @name requester
+POST {{base}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+    "email": "tes@gmail.com",
+    "password": "tes@@12345"
+}
+
+### login admin
+# @name admin
+POST {{base}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@kodadesk.com",
+    "password": "Admin@12345"
+}
+
+### yang sedang login
+GET {{base}}/api/v1/auth/me
+Authorization: Bearer {{masuk.response.body.$.accessToken}}

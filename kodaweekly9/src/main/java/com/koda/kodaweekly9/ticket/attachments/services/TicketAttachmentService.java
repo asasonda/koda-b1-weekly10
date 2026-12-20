@@ -24,7 +24,7 @@ import com.koda.kodaweekly9.storage.services.FileValidationService;
 import com.koda.kodaweekly9.ticket.attachments.models.AttachmentDownload;
 import com.koda.kodaweekly9.ticket.attachments.models.TicketAttachment;
 import com.koda.kodaweekly9.ticket.attachments.repositories.AttachmentRepository;
-import com.koda.kodaweekly9.ticket.exception.NotFoundException;
+import com.koda.kodaweekly9.ticket.exception.NotFoundTicketException;
 import com.koda.kodaweekly9.ticket.repository.TicketRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -149,7 +149,7 @@ public class TicketAttachmentService {
                     HttpStatus.BAD_REQUEST,
                     "Invalid product ID");
         }
-        ticketRepository.findById(id).orElseThrow(() -> new NotFoundException(id));
+        ticketRepository.findById(id).orElseThrow(() -> new NotFoundTicketException(id));
     }
 
     private long copyBounded(

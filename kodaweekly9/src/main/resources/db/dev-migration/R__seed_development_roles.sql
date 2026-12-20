@@ -1,0 +1,6 @@
+-- INSERT INTO roles (code, name, description)
+-- VALUES
+--     ('R-001', 'REQUESTER', 'Pengguna yang mengalami masalah pada ticket'),
+--     ('R-002', 'AGENT', 'Tim Support yang bertugas menangani tiket dari REQUESTER'),
+--     ('R-003', 'SUPERVISOR', 'Mengawasi pekerjaan dan performa tim Support'),
+--     ('R-004', 'ADMIN', 'Mengelola data utama aplikasi');
