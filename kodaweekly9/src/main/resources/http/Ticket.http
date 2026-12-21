@@ -1,45 +1,34 @@
 @base = http://localhost:2026
-
-### get all
-GET {{base}}/api/v1/ticket
-Accept: application/json
-
-### get by id
-GET {{base}}/api/v1/ticket/1
-Accept: application/json
-
-### pagination
-GET {{base}}/api/v1/ticket/pagination?size=5
-Accept: application/json
-
-### create
+@token = eyJraWQiOiJmNlVCQV9jZWJLMW1udWhlZ094cDd5ZHBUeC0wZjQ4ZjR2NFdHaVpCNHEwIiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjEiLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc4ODMzMjEsImlhdCI6MTc5Nzg3OTcyMSwicm9sZXMiOlsiQURNSU4iXX0.MBX-H-jr5znFZBagH-ChEAlMRhlEdg0XdvyXwuKpBr0
 POST {{base}}/api/v1/ticket
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "reportNumber": "TKT-2026-0003",
-    "title": "test",
-    "description": "Tak tau",
-    "reporter": "tesssss",
-    "category": "network",
-    "priority": "High"
+    "categoryId": 1,
+    "title": "Tidak bisa bikin create",
+    "description": "Saya tidak bisa membuat ticket ke aplikasi KodaDesk",
+    "ticketType": "INCIDENT",
+    "priority": "HIGH"
 }
 
-### update
+### Get All Tickets
+GET {{base}}/api/v1/ticket?page=0&size=10&sort=createdAt,desc
+Authorization: Bearer {{token}}
+
+### Get Ticket By ID
+GET {{base}}/api/v1/ticket/3
+Authorization: Bearer {{token}}
+
+### Update Ticket
 PUT {{base}}/api/v1/ticket/2
-Accept: application/json
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "reportNumber": "TCK-2026-002",
-    "title": "test",
-    "description": "Tak tau",
-    "reporter": "tesssss",
-    "category": "network",
-    "priority": "High",
-    "status": "OPEN"
+    "categoryId": 1,
+    "title": "Tidak bisa login ke aplikasi",
+    "description": "Sudah mencoba reset password tetapi masih gagal",
+    "ticketType": "INCIDENT",
+    "priority": "CRITICAL"
 }
-
-### delete
-DELETE {{base}}/api/v1/ticket/2
-Accept: application/json

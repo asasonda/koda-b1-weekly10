@@ -118,4 +118,69 @@ public class Ticket{
         this.version = 0;
         this.createdAt = OffsetDateTime.now();
     }
+
+    public void updateDetails(
+        Category category,
+        SupportTeam supportTeam,
+        String title,
+        String description,
+        TicketType ticketType,
+        TicketPriority priority) {
+
+        this.category = category;
+        this.supportTeam = supportTeam;
+        this.title = title;
+        this.description = description;
+        this.ticketType = ticketType;
+        this.priority = priority;
+        this.updatedAt = OffsetDateTime.now();
+    }
+
+    public void assign(AppUser assignee) {
+        this.assignee = assignee;
+        this.assignedAt = OffsetDateTime.now();
+        this.updatedAt = OffsetDateTime.now();
+    }
+    public void startWorking() {
+        this.status = TicketStatus.IN_PROGRESS;
+        this.startedAt = OffsetDateTime.now();
+        this.updatedAt = OffsetDateTime.now();
+    }
+
+    public void hold(String pendingReason) {
+        this.status = TicketStatus.PENDING;
+        this.pendingReason = pendingReason;
+        this.updatedAt = OffsetDateTime.now();
+    }
+
+    public void continueWorking() {
+        this.status = TicketStatus.IN_PROGRESS;
+        this.pendingReason = null;
+        this.updatedAt = OffsetDateTime.now();
+    }
+
+    public void resolve(String resolutionSummary) {
+        this.status = TicketStatus.RESOLVED;
+        this.resolutionSummary = resolutionSummary;
+        this.resolvedAt = OffsetDateTime.now();
+        this.updatedAt = OffsetDateTime.now();
+    }
+
+    public void cancel(String cancellationReason) {
+        this.status = TicketStatus.CANCELED;
+        this.cancellationReason = cancellationReason;
+        this.cancelledAt = OffsetDateTime.now();
+        this.updatedAt = OffsetDateTime.now();
+    }
+
+    public void reopen() {
+        this.status = TicketStatus.IN_PROGRESS;
+        this.updatedAt = OffsetDateTime.now();
+    }
+
+    public void confirmResolution() {
+        this.status = TicketStatus.CLOSED;
+        this.closedAt = OffsetDateTime.now();
+        this.updatedAt = OffsetDateTime.now();
+    }
 }

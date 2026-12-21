@@ -27,24 +27,24 @@ public class DevelopmentConfiguration {
         };
     }
 
-    @Bean
-    @ConditionalOnProperty(prefix = "kodaweekly.demo", name = "proxy-enabled", havingValue = "true")
-    public ApplicationRunner proxyDemonstracion(TicketService ticketService) {
-        return args -> {
-            log.info("[DEMO] Is AOP Proxy: {}", AopUtils.isAopProxy(ticketService));
-            log.info("[DEMO] Is CGLIB Proxy: {}", AopUtils.isCglibProxy(ticketService));
+    // @Bean
+    // @ConditionalOnProperty(prefix = "kodaweekly.demo", name = "proxy-enabled", havingValue = "true")
+    // public ApplicationRunner proxyDemonstracion(TicketService ticketService) {
+    //     return args -> {
+    //         log.info("[DEMO] Is AOP Proxy: {}", AopUtils.isAopProxy(ticketService));
+    //         log.info("[DEMO] Is CGLIB Proxy: {}", AopUtils.isCglibProxy(ticketService));
 
-            // CASE 1
-            log.info("[DEMO] Case 1: Direct proxy invocation");
-            var directResult = ticketService.findById(1L);
-            log.info("[DEMO] Case 1: Ticket found: {}", directResult.isPresent());
+    //         // CASE 1
+    //         log.info("[DEMO] Case 1: Direct proxy invocation");
+    //         var directResult = ticketService.findById(1L);
+    //         log.info("[DEMO] Case 1: Ticket found: {}", directResult.isPresent());
 
-            // Case 2
-            log.info("[DEMO] Case 2: Self-Invocation");
-            var selfResult = ticketService.findByIdViaSelfInvocation(1L);
-            log.info("[DEMO] Case 2: Ticket found: {}", selfResult.isPresent());
-        };
-    }
+    //         // Case 2
+    //         log.info("[DEMO] Case 2: Self-Invocation");
+    //         var selfResult = ticketService.findByIdViaSelfInvocation(1L);
+    //         log.info("[DEMO] Case 2: Ticket found: {}", selfResult.isPresent());
+    //     };
+    // }
 
     // @Bean
     // @ConditionalOnProperty(prefix = "kodaweekly.demo", name = "proxy-enabled", havingValue = "true")

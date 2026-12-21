@@ -11,6 +11,7 @@ import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -35,15 +36,17 @@ public class TicketAttachmentController {
     private final TicketAttachmentService service;
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    @PreAuthorize("hasAnyRole('REQUESTER','AGENT','SUPERVISOR','ADMIN')")
     public ResponseEntity<TicketAttachmentResponse> upload(
-            @PathVariable("ticketId") long ticketId,
-            @RequestParam("file") MultipartFile file) 
-    {
+            @PathVariable Long ticketId,
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(required = false) Long commentId
+    ) {
+        var attachment = service.upload(ticketId, commentId, file);
 
-        var attachment = service.upload(ticketId, file);
         URI location = UriComponentsBuilder
-                .fromPath("/api/v1/ticket/{ticketId}/attachments/{fileId}/download")
-                .buildAndExpand(ticketId, attachment.id())
+                .fromPath("/api/v1/ticket/{ticketId}/attachments/{attachmentId}/download")
+                .buildAndExpand(ticketId, attachment.getId())
                 .toUri();
 
         return ResponseEntity
@@ -51,23 +54,28 @@ public class TicketAttachmentController {
                 .body(TicketAttachmentResponse.from(attachment));
     }
 
-    @GetMapping("/{fileId}/download")
+    @GetMapping("/{attachmentId}/download")
+    @PreAuthorize("hasAnyRole('REQUESTER','AGENT','SUPERVISOR','ADMIN')")
     public ResponseEntity<Resource> download(
-            @PathVariable("ticketId") long ticketId,
-            @PathVariable("fileId") UUID fileId) 
-    {
-        var result = service.download(ticketId, fileId);
-        var metadata = result.metaData();
+            @PathVariable Long ticketId,
+            @PathVariable Long attachmentId
+    ) {
+        var result = service.download(ticketId, attachmentId);
+        var metadata = result.metadata();
+
         String disposition = ContentDisposition
                 .attachment()
-                .filename(metadata.originalFilename(), StandardCharsets.UTF_8)
+                .filename(
+                        metadata.getOriginalFilename(),
+                        StandardCharsets.UTF_8
+                )
                 .build()
                 .toString();
 
         return ResponseEntity.ok()
-                .contentType(MediaType.parseMediaType(metadata.contentType()))
-                .contentLength(metadata.fileSize())
-                .header(HttpHeaders.CONTENT_DISPOSITION,disposition)
+                .contentType(MediaType.parseMediaType(metadata.getContentType()))
+                .contentLength(metadata.getFileSize())
+                .header(HttpHeaders.CONTENT_DISPOSITION, disposition)
                 .header("X-Content-Type-Options", "nosniff")
                 .cacheControl(CacheControl.noStore())
                 .body(result.resource());

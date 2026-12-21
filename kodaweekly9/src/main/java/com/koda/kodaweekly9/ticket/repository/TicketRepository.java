@@ -16,8 +16,6 @@ import com.koda.kodaweekly9.ticket.models.Ticket;
 public interface TicketRepository extends JpaRepository<Ticket, Long> {
 
     List<Ticket> findByIdGreaterThanOrderByIdAsc(Long afterId, Pageable pageable);
-    // Optional<Ticket> findByTicketNumber(String ticketNumber);
-    // boolean existsByTicketNumber(String ticketNumber);
 
     @Query("""
         select new com.koda.kodaweekly9.ticket.dto.TicketListResponse(
@@ -83,7 +81,7 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
             t.ticketNumber,
             t.title,
             t.requester.fullName,
-            t.category.categoryName,
+            t.category.name,
             t.supportTeam.name,
             a.fullName,
             t.ticketType,
@@ -95,6 +93,31 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
         """)
     Page<TicketListResponse> findAllProjected(Pageable pageable);
 
+    @Query("""
+        select new com.koda.kodaweekly9.ticket.dto.TicketListResponse(
+            t.id,
+            t.ticketNumber,
+            t.title,
+            t.requester.fullName,
+            t.category.name,
+            t.supportTeam.name,
+            a.fullName,
+            t.ticketType,
+            t.priority,
+            t.status
+        )
+        from Ticket t
+        left join t.assignee a
+        where exists (
+            select stm.id
+            from SupportTeamMember stm
+            where stm.supportTeam = t.supportTeam
+            and stm.user.id = :userId
+            and stm.isActive = true
+        )
+        """)
+    Page<TicketListResponse> findAllBySupervisor(@Param("userId") Long userId, Pageable pageable);
+
     @EntityGraph(attributePaths = {
         "requester",
         "category",
@@ -103,5 +126,4 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {
     })
     @Query("Select t from Ticket t where t.id = :id")
     Optional<Ticket> findWithDetailsById(@Param("id") Long id);
-
 }

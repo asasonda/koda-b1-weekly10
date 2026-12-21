@@ -1,0 +1,60 @@
+@base = http://localhost:2026
+@token = eyJraWQiOiJmNlVCQV9jZWJLMW1udWhlZ094cDd5ZHBUeC0wZjQ4ZjR2NFdHaVpCNHEwIiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjExIiwiYXVkIjoia29kYXdlZWtseTktYXBpIiwiZXhwIjoxNzk3ODgyOTUyLCJpYXQiOjE3OTc4NzkzNTIsInJvbGVzIjpbIlJFUVVFU1RFUiJdfQ.RTOXDiRiVxCobmBZIzzGhDq25hKMtE4QXTala5PIbMo
+
+### create
+POST {{base}}/api/v1/ticket
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "categoryId": 2,
+    "title": "Jaringan lemot",
+    "description": "jaringan lemot tess",
+    "ticketType": "SERVICE_REQUEST",
+    "priority": "HIGH"
+}
+
+### Update Ticket
+PUT {{base}}/api/v1/ticket/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "categoryId": 1,
+    "title": "Tidak bisa login ke aplikasi",
+    "description": "Sudah mencoba reset password tetapi masih gagal",
+    "ticketType": "INCIDENT",
+    "priority": "CRITICAL"
+}
+
+PUT {{base}}/api/v1/ticket/3/cancel
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "cancellationReason": "Gajadi lapor"
+}
+
+### reopen
+PUT {{base}}/api/v1/ticket/3/reopen
+Authorization: Bearer {{token}}
+
+
+### confirm
+PUT {{base}}/api/v1/ticket/3/confirm-resolution
+Authorization: Bearer {{token}}
+
+
+### create ticket comment
+POST {{base}}/api/v1/ticket/3/comments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "content": "Halo, apakah kendala saya sudah diperiksa?",
+    "isInternal": false
+}
+
+### get comment
+GET {{base}}/api/v1/ticket/3/comments?page=0&size=10
+Authorization: Bearer {{token}}

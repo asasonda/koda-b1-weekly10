@@ -1,7 +1,5 @@
 @base = http://localhost:2026
-@token = eyJraWQiOiJGeGNNbmZxa3FoUjNmbmtqXzFfdmZieUFOaGc4enZyLWlHT2xCSm1XQ0U4IiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjMiLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc3NjY5NjIsImlhdCI6MTc5Nzc2NjA2Miwicm9sZXMiOlsiQURNSU4iXX0.ZRYCNb9xwGmdCQ4-RqtxZ2byHSd_oLuqlqvX12yctU0
-
-### get all
+@token =  eyJraWQiOiJmNlVCQV9jZWJLMW1udWhlZ094cDd5ZHBUeC0wZjQ4ZjR2NFdHaVpCNHEwIiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjEiLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc4NjQ1ODEsImlhdCI6MTc5Nzg2MDk4MSwicm9sZXMiOlsiQURNSU4iXX0.d1h8LP_Z-yfjRe-IZq34CwBTwQod7EeXQmYx9d2fTHY
 GET {{base}}/api/v1/support-team
 Authorization: Bearer {{token}}
 Accept: application/json
@@ -17,8 +15,8 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "name": "test",
-    "description": "tes"
+    "name": "Network Support",
+    "description": "Menangani koneksi internet, LAN, VPN, konfigurasi jaringan, dan akses jaringan"
 }
 
 ### update

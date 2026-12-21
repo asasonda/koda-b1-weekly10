@@ -1,13 +1,12 @@
 @base = http://localhost:2026
 
-@token = eyJraWQiOiJGeGNNbmZxa3FoUjNmbmtqXzFfdmZieUFOaGc4enZyLWlHT2xCSm1XQ0U4IiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjMiLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc3NjM0MDIsImlhdCI6MTc5Nzc2MjUwMiwicm9sZXMiOlsiQURNSU4iXX0.ftAeVPM0nQ9pMqv1FYUYHROkS5qSqiJBlwnvgOuSP18
-
+@token = eyJraWQiOiJmNlVCQV9jZWJLMW1udWhlZ094cDd5ZHBUeC0wZjQ4ZjR2NFdHaVpCNHEwIiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjEiLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc4ODMxMDMsImlhdCI6MTc5Nzg3OTUwMywicm9sZXMiOlsiQURNSU4iXX0.dGCRSRvHsFxmFdkZZCk4nGjyZpLzn3LSrZ0U2wZbz3s
 GET {{base}}/api/v1/category
 Authorization: Bearer {{token}}
 Accept: application/json
 
 ### get id
-GET {{base}}/api/v1/category/1
+GET {{base}}/api/v1/category/5
 Authorization: Bearer {{token}}
 Accept: application/json
 
@@ -18,21 +17,21 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "supportTeamId": 3,
-    "name": "Bug",
-    "description": "tess"
+    "supportTeamId": 4,
+    "name": "Network",
+    "description": "Gangguan konektivitas jaringan seperti Wi-Fi lemot"
 }
 
 ### update category
-PUT {{base}}/api/v1/category/2
+PUT {{base}}/api/v1/category/1
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
     "supportTeamId": 1,
     "name": "Bug",
-    "description": "tess",
-    "isActive": true
+    "description": "Error, kegagalan fungsi, dan gangguan pada aplikasi",
+    "isActive": false
 }
 
 

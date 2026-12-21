@@ -26,7 +26,7 @@ create table tickets(
         CHECK (priority IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),
 
     CONSTRAINT chk_ticket_status 
-        CHECK (status IN ('ASSIGNED', 'START', 'RESOLVE', 'CLOSED', 'CANCELED')),
+        CHECK (status IN ('OPEN', 'IN_PROGRESS', 'PENDING', 'RESOLVED', 'CLOSED', 'CANCELED')),
 
     CONSTRAINT fk_tickets_requester
         FOREIGN KEY (requester_id)

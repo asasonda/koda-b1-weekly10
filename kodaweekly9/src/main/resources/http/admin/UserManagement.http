@@ -1,13 +1,13 @@
 @base = http://localhost:2026
 
-@token = eyJraWQiOiJGeGNNbmZxa3FoUjNmbmtqXzFfdmZieUFOaGc4enZyLWlHT2xCSm1XQ0U4IiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjMiLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc3NjY5NjIsImlhdCI6MTc5Nzc2NjA2Miwicm9sZXMiOlsiQURNSU4iXX0.ZRYCNb9xwGmdCQ4-RqtxZ2byHSd_oLuqlqvX12yctU0
+@token = eyJraWQiOiJmNlVCQV9jZWJLMW1udWhlZ094cDd5ZHBUeC0wZjQ4ZjR2NFdHaVpCNHEwIiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjEiLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc4ODI4NTUsImlhdCI6MTc5Nzg3OTI1NSwicm9sZXMiOlsiQURNSU4iXX0.1L_-Pm9TYrfrzfqpFktHYLENm58ntHzhTDtkrh4nILM
 ### lihat user
 GET {{base}}/api/v1/users
 Authorization: Bearer {{token}}
 Accept: application/json
 
 ### lihat by id
-GET {{base}}/api/v1/users/1
+GET {{base}}/api/v1/users/7
 Authorization: Bearer {{token}}
 Accept: application/json
 
@@ -22,21 +22,21 @@ Content-Type: application/json
 }
 
 ### tambah role
-POST {{base}}/api/v1/users/5/roles
+POST {{base}}/api/v1/users/1/roles
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "roleName": "AGENT"
+    "roleName": "tess"
 }
 
 ### replace role
-PUT {{base}}/api/v1/users/5/roles
+PUT {{base}}/api/v1/users/7/roles
 Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
     "roles": [
-        "Requester"
+        "AGENT"
     ]
 }

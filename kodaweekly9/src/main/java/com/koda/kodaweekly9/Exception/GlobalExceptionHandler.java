@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -127,6 +128,19 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(StmNotFoundException.class)
     public ResponseEntity<ProblemDetail> handleStmNotFound(StmNotFoundException e){
         return problem(HttpStatus.NOT_FOUND, e.getMessage());
+    }
+
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    public ResponseEntity<ProblemDetail> handleOptimisticLock(
+            ObjectOptimisticLockingFailureException ex) {
+
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.CONFLICT);
+        problem.setTitle("Data Conflict");
+        problem.setDetail(
+            "Ticket telah diubah oleh pengguna lain. Silakan refresh data."
+        );
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(problem);
     }
 
 

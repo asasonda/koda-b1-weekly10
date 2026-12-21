@@ -98,6 +98,21 @@ public class SupportTeamMemberService {
 
         var user = userRepo.findById(request.userId())
             .orElseThrow(() -> new StmNotFoundException("User tidak ditemukan"));
+
+        var roles = user.roleName();
+        if (!roles.contains("AGENT") && !roles.contains("SUPERVISOR")) {
+            throw new InvalidRequestException(
+                "Hanya AGENT dan SUPERVISOR yang boleh menjadi anggota Support Team"
+            );
+        }
+
+        if (!Boolean.TRUE.equals(user.getIsActive())) {
+            throw new InvalidRequestException("User tidak aktif");
+        }
+        
+        if (!Boolean.TRUE.equals(supportTeam.getIsActive())) {
+            throw new InvalidRequestException("Support Team tidak aktif");
+        }
         
         if(repo.existsBySupportTeam_IdAndUser_Id(request.supportTeamId(), request.userId())){
             throw new DuplicateException("Conflic!, Data sudah tersedia");

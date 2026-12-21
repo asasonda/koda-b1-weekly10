@@ -1,99 +1,148 @@
 package com.koda.kodaweekly9.ticket.controller;
 
-import java.util.List;
-import java.util.Objects;
-
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.koda.kodaweekly9.ticket.dto.TicketPageResponse;
+
+import com.koda.kodaweekly9.auth.security.AppUserPrincipal;
+import com.koda.kodaweekly9.common.dto.PageResponse;
+import com.koda.kodaweekly9.ticket.dto.TicketDetailResponse;
+import com.koda.kodaweekly9.ticket.dto.TicketListResponse;
 import com.koda.kodaweekly9.ticket.dto.TicketRequest;
 import com.koda.kodaweekly9.ticket.dto.TicketResponse;
+import com.koda.kodaweekly9.ticket.dto.TicketStatusDto.AssignTicketRequest;
+import com.koda.kodaweekly9.ticket.dto.TicketStatusDto.CancelTicketRequest;
+import com.koda.kodaweekly9.ticket.dto.TicketStatusDto.HoldTicketRequest;
+import com.koda.kodaweekly9.ticket.dto.TicketStatusDto.ResolveTicketRequest;
 import com.koda.kodaweekly9.ticket.dto.UpdateTicketRequest;
 import com.koda.kodaweekly9.ticket.service.TicketService;
 
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.PositiveOrZero;
+import lombok.RequiredArgsConstructor;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
-
-
 @Tag(name = "Ticket", description = "Ticket Management Api")
 @RestController
 @RequestMapping("/api/v1/ticket")
+@RequiredArgsConstructor
 public class TicketController {
     private final TicketService service;
 
-    public TicketController(TicketService service) {
-        this.service = Objects.requireNonNull(service);
+    @PostMapping
+    @PreAuthorize("hasRole('REQUESTER')")
+    public ResponseEntity<TicketResponse> create(
+            @Valid @RequestBody TicketRequest request) {
+
+        TicketResponse response = service.create(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
-
-    @ApiResponses({
-        @ApiResponse(responseCode = "200", description = "Ticket ditemukan"),
-        @ApiResponse(responseCode = "400", description = "Invalid Ticket ID", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
-        @ApiResponse(responseCode = "404", description = "Ticket not found", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
-
-    })
 
     @GetMapping
-    public ResponseEntity<List<TicketResponse>> getAll() {
-        List<TicketResponse> responses = service.getAll().stream().map(TicketResponse::from).toList();
-        return ResponseEntity.ok(responses);
+    @PreAuthorize("hasAnyRole('REQUESTER', 'AGENT', 'SUPERVISOR', 'ADMIN')")
+    public ResponseEntity<PageResponse<TicketListResponse>> findAll(
+            @PageableDefault(
+                    size = 10,
+                    sort = "createdAt",
+                    direction = Sort.Direction.DESC
+            ) Pageable pageable) {
+        return ResponseEntity.ok(service.findAll(pageable));
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<TicketResponse> findById(@PathVariable("id") long id) {
-        return ResponseEntity.of(service.findById(id).map(TicketResponse::from));
+    @GetMapping("/{ticketId}")
+    @PreAuthorize("hasAnyRole('REQUESTER', 'AGENT', 'SUPERVISOR', 'ADMIN')")
+    public ResponseEntity<TicketDetailResponse> findById(
+            @PathVariable Long ticketId) {
+
+        return ResponseEntity.ok(service.findById(ticketId));
     }
 
-    @GetMapping("/pagination")
-    public ResponseEntity<TicketPageResponse> findPage(
-        @RequestParam(name = "afterId", defaultValue = "0") @PositiveOrZero long afterId,
-        @RequestParam(name = "size", defaultValue = "10") @Min(1) @Max(100) int size
-    ) {
-        var page = service.findPage(afterId, size);
-        var response = TicketPageResponse.from(page);
+    @PutMapping("/{ticketId}")
+    @PreAuthorize("hasRole('REQUESTER')")
+    public ResponseEntity<TicketResponse> update(
+            @PathVariable Long ticketId,
+            @Valid @RequestBody UpdateTicketRequest request) {
+
+        TicketResponse response = service.update(ticketId, request);
         return ResponseEntity.ok(response);
     }
 
-    // @PostMapping
-    // public ResponseEntity<TicketResponse> createTicket(@Valid @RequestBody TicketRequest request) {
-    //     var response = service.createTicket(request);
+    @PutMapping("/{ticketId}/assign")
+    @PreAuthorize("hasRole('SUPERVISOR')")
+    public ResponseEntity<TicketResponse> assign(
+            @PathVariable Long ticketId,
+            @Valid @RequestBody AssignTicketRequest request
+    ) {
+        return ResponseEntity.ok(service.assign(ticketId, request));
+    }
 
-    //     return ResponseEntity.status(HttpStatus.CREATED).body(response);
-    // }
+    @PutMapping("/{ticketId}/start")
+    @PreAuthorize("hasRole('AGENT')")
+    public ResponseEntity<TicketResponse> startWorking(
+            @PathVariable Long ticketId
+    ) {
+        return ResponseEntity.ok(service.startWorking(ticketId));
+    }
 
-    // @PutMapping("/{id}")
-    // public ResponseEntity<TicketResponse> update(
-    //     @PathVariable("id") 
-    //     @Positive long id, 
-    //     @Valid @RequestBody UpdateTicketRequest request
-    // ) {
-    //     return ResponseEntity.of(service.update(id,request).map(TicketResponse::from));
-    // }
-    
-    // @DeleteMapping("/{id}")
-    // public ResponseEntity<Void> delete(@PathVariable("id") @Positive long id){
-    //     boolean deleted = service.deleteById(id);
-    //     return  deleted ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
-    // }
-    
+    @PutMapping("/{ticketId}/hold")
+    @PreAuthorize("hasRole('AGENT')")
+    public ResponseEntity<TicketResponse> hold(
+            @PathVariable Long ticketId,
+            @Valid @RequestBody HoldTicketRequest request
+    ) {
+        return ResponseEntity.ok(service.hold(ticketId, request));
+    }
+
+    @PutMapping("/{ticketId}/continue")
+    @PreAuthorize("hasRole('AGENT')")
+    public ResponseEntity<TicketResponse> continueWorking(
+            @PathVariable Long ticketId
+    ) {
+        return ResponseEntity.ok(service.continueWorking(ticketId));
+    }
+
+    @PutMapping("/{ticketId}/resolve")
+    @PreAuthorize("hasRole('AGENT')")
+    public ResponseEntity<TicketResponse> resolve(
+            @PathVariable Long ticketId,
+            @Valid @RequestBody ResolveTicketRequest request
+    ) {
+        return ResponseEntity.ok(service.resolve(ticketId, request));
+    }
+
+    @PutMapping("/{ticketId}/cancel")
+    @PreAuthorize("hasAnyRole('REQUESTER', 'SUPERVISOR')")
+    public ResponseEntity<TicketResponse> cancel(
+            @PathVariable Long ticketId,
+            @Valid @RequestBody CancelTicketRequest request
+    ) {
+        return ResponseEntity.ok(service.cancel(ticketId, request));
+    }
+
+    @PutMapping("/{ticketId}/reopen")
+    @PreAuthorize("hasRole('REQUESTER')")
+    public ResponseEntity<TicketResponse> reopen(
+            @PathVariable Long ticketId
+    ) {
+        return ResponseEntity.ok(service.reopen(ticketId));
+    }
+
+    @PutMapping("/{ticketId}/confirm-resolution")
+    @PreAuthorize("hasRole('REQUESTER')")
+    public ResponseEntity<TicketResponse> confirmResolution(
+            @PathVariable Long ticketId
+    ) {
+        return ResponseEntity.ok(service.confirmResolution(ticketId));
+    }
 }

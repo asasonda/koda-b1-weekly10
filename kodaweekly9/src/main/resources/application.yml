@@ -93,7 +93,7 @@ kodaweekly9:
   jwt:
     issuer: "https://auth.kodaweekly9.test"
     audience: "kodaweekly9-api"
-    ttl-minutes: ${JWT_TTL_MINUTES:15}
+    ttl-minutes: ${JWT_TTL_MINUTES:60}
     secret-base64: ${JWT_SECRET_BASE64}
   
   structured:

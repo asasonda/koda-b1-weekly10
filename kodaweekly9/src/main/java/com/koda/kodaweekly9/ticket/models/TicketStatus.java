@@ -6,5 +6,5 @@ public enum TicketStatus {
     PENDING,
     RESOLVED,
     CLOSED,
-    CANCELLED
+    CANCELED
 }

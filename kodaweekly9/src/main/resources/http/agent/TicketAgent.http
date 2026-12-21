@@ -1,0 +1,61 @@
+@base = http://localhost:2026
+
+@token = eyJraWQiOiJmNlVCQV9jZWJLMW1udWhlZ094cDd5ZHBUeC0wZjQ4ZjR2NFdHaVpCNHEwIiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjciLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc4NzgxNzEsImlhdCI6MTc5Nzg3NDU3MSwicm9sZXMiOlsiQUdFTlQiXX0.9v4aOEMdv39eSNxlCkEwRz_90FoFI3s57lfGmYMFHyw
+### Get All Tickets
+GET {{base}}/api/v1/ticket?page=0&size=10&sort=createdAt,desc
+Authorization: Bearer {{token}}
+
+### Get Ticket By ID
+GET {{base}}/api/v1/ticket/3
+Authorization: Bearer {{token}}
+
+### start working
+PUT {{base}}/api/v1/ticket/3/start
+Authorization: Bearer {{token}}
+
+### pending work
+PUT {{base}}/api/v1/ticket/3/hold
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "pendingReason": "ngerjain tugas lain bentar"
+}
+
+### lanjutkan working
+PUT {{base}}/api/v1/ticket/3/continue
+Authorization: Bearer {{token}}
+
+### resolve
+PUT {{base}}/api/v1/ticket/3/resolve
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "resolutionSummary": "Masalah selesai"
+}
+
+
+### balas requester
+POST {{base}}/api/v1/ticket/3/comments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "content": "Halo, kami sedang melakukan pengecekan. Mohon ditunggu.",
+    "isInternal": false
+}
+
+### internal note
+POST {{base}}/api/v1/ticket/3/comments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "content": "Hasil pengecekan awal menunjukkan kemungkinan masalah konfigurasi jaringan.",
+    "isInternal": true
+}
+
+### Get Comments
+GET {{base}}/api/v1/ticket/3/comments?page=0&size=10
+Authorization: Bearer {{token}}

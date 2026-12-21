@@ -1,17 +1,17 @@
 @base = http://localhost:2026
 
-@token = eyJraWQiOiJGeGNNbmZxa3FoUjNmbmtqXzFfdmZieUFOaGc4enZyLWlHT2xCSm1XQ0U4IiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjMiLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc3Nzk4NTUsImlhdCI6MTc5Nzc3ODk1NSwicm9sZXMiOlsiQURNSU4iXX0.XAlMsFKPF_iuVF0GFVabNplVb7Xda1sPBfYaSEn1yg4
+@token = eyJraWQiOiJmNlVCQV9jZWJLMW1udWhlZ094cDd5ZHBUeC0wZjQ4ZjR2NFdHaVpCNHEwIiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXdlZWtseTkudGVzdCIsInN1YiI6IjEiLCJhdWQiOiJrb2Rhd2Vla2x5OS1hcGkiLCJleHAiOjE3OTc4NzI0NDQsImlhdCI6MTc5Nzg2ODg0NCwicm9sZXMiOlsiQURNSU4iXX0.7O_4E4j61hUdHD3-VHFQq4ac8Uk34MAm6TbGp5i9vwc
 
 ### GET all - Filter & Pagination
-GET {{base}}/api/v1/support-team-member?supportTeamId=2&page=0&size=10&sortBy=joinedAt&direction=DESC
+GET {{base}}/api/v1/support-team-member?supportTeamId=1&page=0&size=10&sortBy=joinedAt&direction=DESC
 Authorization: Bearer {{token}}
 
 ### get filter member role
-GET {{base}}/api/v1/support-team-member?supportTeamId=2&memberRole=MEMBER&isActive=true
+GET {{base}}/api/v1/support-team-member?supportTeamId=1&memberRole=Leader&isActive=true
 Authorization: Bearer {{token}}
 
 ### get filter user
-GET {{base}}/api/v1/support-team-member?supportTeamId=2&userId=1
+GET {{base}}/api/v1/support-team-member?supportTeamId=1&userId=5
 Authorization: Bearer {{token}}
 
 ### Get by id
@@ -24,9 +24,9 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "supportTeamId": 2,
+    "supportTeamId": 1,
     "userId": 5,
-    "memberRole": "Member"
+    "memberRole": "Leader"
 }
 
 ### update
